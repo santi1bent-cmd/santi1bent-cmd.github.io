@@ -27,8 +27,12 @@
         <p>Projects and publications</p>
       </header>
 
-      <section class="research-section fade-in fade-in-delay-1">
-        <h2 class="research-section-title">Projects</h2>
+      <div class="research-tabs fade-in fade-in-delay-1" role="tablist" aria-label="Research categories">
+        <button class="research-tab active" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="true" data-tab="projects">Projects <span class="research-tab-count">2</span></button>
+        <button class="research-tab" role="tab" id="tab-publications" aria-controls="panel-publications" aria-selected="false" data-tab="publications">Publications <span class="research-tab-count">4</span></button>
+      </div>
+
+      <section class="research-section fade-in fade-in-delay-1" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects">
         <div class="research-grid">
 
         <div class="research-item">
@@ -71,8 +75,7 @@
         </div>
       </section>
 
-      <section class="research-section fade-in fade-in-delay-1">
-        <h2 class="research-section-title">Publications</h2>
+      <section class="research-section fade-in fade-in-delay-1" id="panel-publications" role="tabpanel" aria-labelledby="tab-publications" hidden>
         <div class="research-grid">
 
         <div class="research-item">
@@ -145,6 +148,28 @@
   <footer>
     <span class="footer-loop">∞</span>
   </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.research-tab');
+      function show(name) {
+        tabs.forEach(function (t) {
+          var on = t.dataset.tab === name;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('panel-' + t.dataset.tab).hidden = !on;
+        });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          show(t.dataset.tab);
+          history.replaceState(null, '', '#' + t.dataset.tab);
+        });
+      });
+      var h = location.hash.replace('#', '');
+      if (h === 'projects' || h === 'publications') show(h);
+    }());
+  </script>
 
 </body>
 </html>

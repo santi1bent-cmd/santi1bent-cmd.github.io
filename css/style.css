@@ -450,40 +450,79 @@ nav {
 
 /* ── Research ──────────────────────────────────────────── */
 
-.research-section {
-  margin-bottom: 3.5rem;
+.research-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--border-light);
+  margin-bottom: 1rem;
 }
 
-.research-section:last-of-type {
-  margin-bottom: 0;
-}
-
-.research-section-title {
+.research-tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 1rem 0.5rem;
+  min-height: 3.25rem;
+  cursor: pointer;
+  text-align: center;
   font-family: var(--font-ui);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.25em;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.research-tab + .research-tab {
+  border-left: 1px solid var(--border-light);
+}
+
+.research-tab:hover {
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+  background: var(--bg-hover);
+}
+
+.research-tab:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.research-tab.active {
+  color: var(--accent);
+  background: var(--bg-hover);
+  border-bottom-color: var(--accent);
+}
+
+.research-tab-count {
+  margin-left: 0.4rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+  .research-tab {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    padding: 1rem 0.25rem;
+  }
+}
+
+.research-section[hidden] {
+  display: none;
 }
 
 .research-grid {
-  padding-bottom: 0;
-}
-
-.research-section:last-of-type .research-grid {
   padding-bottom: 6rem;
 }
+
 
 .research-item {
   padding: 2.5rem 0;
   border-bottom: 1px solid var(--border);
   transition: background 0.2s ease;
-}
-
-.research-item:first-child {
-  border-top: 1px solid var(--border);
 }
 
 .research-item:hover {
