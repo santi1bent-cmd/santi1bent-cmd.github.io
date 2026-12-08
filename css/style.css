@@ -450,40 +450,58 @@ nav {
 
 /* ── Research ──────────────────────────────────────────── */
 
-.research-section {
-  margin-bottom: 3.5rem;
-}
-
-.research-section:last-of-type {
+.research-tabs {
+  display: flex;
+  gap: 2.5rem;
+  border-bottom: 1px solid var(--border);
   margin-bottom: 0;
 }
 
-.research-section-title {
+.research-tab {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.75rem 0;
+  cursor: pointer;
   font-family: var(--font-ui);
   font-size: 0.75rem;
-  font-weight: 400;
   letter-spacing: 0.25em;
   text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.research-tab:hover {
   color: var(--text-muted);
-  margin-bottom: 1.25rem;
+}
+
+.research-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.research-tab-count {
+  margin-left: 0.4rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.research-section[hidden] {
+  display: none;
 }
 
 .research-grid {
-  padding-bottom: 0;
-}
-
-.research-section:last-of-type .research-grid {
   padding-bottom: 6rem;
 }
+
 
 .research-item {
   padding: 2.5rem 0;
   border-bottom: 1px solid var(--border);
   transition: background 0.2s ease;
-}
-
-.research-item:first-child {
-  border-top: 1px solid var(--border);
 }
 
 .research-item:hover {
