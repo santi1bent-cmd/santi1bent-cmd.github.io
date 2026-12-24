@@ -29,7 +29,7 @@
 
       <div class="research-tabs fade-in fade-in-delay-1" role="tablist" aria-label="Research categories">
         <button class="research-tab active" role="tab" id="tab-publications" aria-controls="panel-publications" aria-selected="true" data-tab="publications">Publications <span class="research-tab-count">4</span></button>
-        <button class="research-tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects">Projects <span class="research-tab-count">2</span></button>
+        <button class="research-tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" data-tab="projects">Projects <span class="research-tab-count">3</span></button>
       </div>
 
       <section class="research-section fade-in fade-in-delay-1" id="panel-publications" role="tabpanel" aria-labelledby="tab-publications">
@@ -102,6 +102,24 @@
       <section class="research-section fade-in fade-in-delay-1" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
         <div class="research-grid">
 
+        <div class="research-item">
+          <div class="research-meta">
+            <span class="research-year">2026</span>
+            <div class="research-tags">
+              <span class="tag">AI Safety</span>
+              <span class="tag">Multi-Agent</span>
+            </div>
+          </div>
+          <div class="research-title">
+            <a href="notes/trial-oversight-pilot.pdf" target="_blank" rel="noopener" class="research-title-link">Can AI Agents Catch Each Other's Mistakes? A Small Pilot at a Simulated Clinical Trial Site</a>
+          </div>
+          <div class="research-venue">Independent research</div>
+          <p class="research-abstract">If AI agents help run a clinical trial, can they protect patients by checking each other's work? I built a simulated trial site with invented patients, where a scripted bad actor put forward people who broke the trial's rules. With reliable checks, no ineligible patient was dosed. I predicted that unreliable checks and immediate dosing would do more harm together than their separate effects added up to. Together they did none, but only 5 of 24 proposed patients were enrolled. The only two ineligible patients dosed were in runs with unreliable checks and a waiting period. Eligible patients were wrongly excluded in 16 of 36 cases with unreliable checks, against 1 of 36 with reliable ones. Simple scripts showed a rise at least as large, so the simulation's design may explain it. This is a small pilot: 12 runs with one main model.</p>
+          <div class="research-links">
+            <a class="research-link" href="notes/trial-oversight-pilot.pdf" target="_blank" rel="noopener">Read →</a>
+            <a class="research-link" href="https://github.com/santi1bent-cmd/multi-agent-political-economy" target="_blank" rel="noopener">Code + results →</a>
+          </div>
+        </div>
         <div class="research-item">
           <div class="research-meta">
             <span class="research-year">2026</span>
