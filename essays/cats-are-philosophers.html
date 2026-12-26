@@ -173,27 +173,25 @@ body {
 .essay-body blockquote { font-style: normal; }
 .essay-body blockquote p { margin: 0; color: var(--text-muted); }
 
-/* Clip the original photograph at the page edge. On narrow screens the
-   two peeks sit in the existing space before and after the essay. */
+/* A fixed frame keeps Jordan in view even if the reader scrolls immediately. */
 .jordan {
-  position: absolute;
+  position: fixed;
   right: 0;
-  margin-top: -2.75rem;
-  width: 3.4rem;
+  top: 32%;
+  width: min(108px, (100% - var(--measure)) / 2, 18vh);
   aspect-ratio: 5 / 7;
   overflow: hidden;
   pointer-events: none;
   z-index: 1;
 }
-.jordan.closing { margin-top: -6.5rem; }
-.jordan.left { left: 0; right: auto; transform: scaleX(-1); }
+.jordan.away { top: 58%; }
 
 .peek {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  visibility: hidden;
+  animation: peek-in 3.6s ease-in-out 1.6s backwards;
   pointer-events: auto;
   user-select: none;
 }
@@ -208,21 +206,30 @@ body {
   transform: translate(-40%, -23%) rotate(-62deg);
 }
 
-@media (min-width: 800px) {
-  .jordan {
-    position: fixed;
-    top: 32%;
-    margin: 0;
-    width: min(108px, (100% - var(--measure)) / 2, 18vh);
-  }
-  .jordan.left { top: 58%; }
-  .jordan.closing { display: none; }
+@keyframes peek-in {
+  from { transform: translateX(var(--start, 100%)); }
+  39%  { transform: translateX(var(--pause, 46%)); }
+  54%  { transform: translateX(calc(var(--pause, 46%) + 5%)); }
+  to   { transform: translateX(0); }
 }
 
-@media (prefers-reduced-motion: reduce), print {
-  .jordan { display: none; }
-  .fade-in { animation: none; }
+@media (min-width: 800px) {
+  .jordan.away { left: 0; right: auto; transform: scaleX(-1); }
 }
+@media not all and (min-width: 800px) {
+  /* Reserve only the right edge. A tap moves the next peek higher or lower. */
+  .essay-page { --peek-width: clamp(36px, 10.5vw, 46px); }
+  .essay-page .container { padding-right: calc(var(--peek-width) + 6px); }
+  .jordan { width: var(--peek-width); }
+  .jordan:not(.returning) .peek { --start: 36%; --pause: 13%; }
+  .peek { animation-delay: 0s; }
+}
+.returning .peek { animation-delay: 0s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .peek, .fade-in { animation: none; }
+}
+@media print { .jordan { display: none; } }
   </style>
 </head>
 <body>
@@ -278,12 +285,6 @@ body {
           <p>None of this is an argument against examining our lives. Our capacity to do so is one of the things I cherish most about being human. But it’s worth recognizing when that examination ceases to be useful, when the desire to understand our experience begins to interfere with our ability to simply live it. Maybe that’s why I love cats so much. They don’t rush. They don’t need to explain themselves. They just sit beside you, quietly reminding you that you can do the same.</p>
 
         </article>
-
-        <div class="jordan closing left" aria-hidden="true">
-          <div class="peek">
-            <img src="../images/essays/cats-are-philosophers/jordan.png" alt="" width="1086" height="1448" draggable="false" />
-          </div>
-        </div>
 
       </div>
 
@@ -346,60 +347,40 @@ body {
 
 /* Jordan waits just outside the frame, then looks a little farther. */
 (function () {
-  if (!window.IntersectionObserver || !Element.prototype.animate) return;
+  var frame = document.querySelector('.jordan');
+  var cat = frame.querySelector('.peek');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var retreating = false;
 
-  document.querySelectorAll('.jordan').forEach(function (frame) {
-    var cat = frame.querySelector('.peek');
-    var motion;
-    var timer;
-    var visible = false;
+  function hide() {
+    cat.hidden = true;
+    frame.classList.add('returning');
+    frame.classList.toggle('away');
+    setTimeout(function () {
+      retreating = false;
+      cat.hidden = false;
+    }, 6000 + Math.random() * 4000);
+  }
 
-    function peek() {
-      visible = true;
-      cat.style.visibility = 'visible';
-      motion = cat.animate([
-        { transform: 'translateX(100%)', easing: 'ease-in-out' },
-        { transform: 'translateX(46%)', offset: 0.39, easing: 'ease-in-out' },
-        { transform: 'translateX(51%)', offset: 0.54, easing: 'ease-in-out' },
-        { transform: 'translateX(0)' }
-      ], 3600);
-    }
+  function retreat() {
+    if (retreating) return;
+    retreating = true;
+    if (reduced.matches || !cat.animate) return hide();
 
-    function retreat() {
-      if (!visible) return;
-      visible = false;
-      var current = getComputedStyle(cat).transform;
+    var motion = cat.animate([
+      { transform: getComputedStyle(cat).transform },
+      { transform: 'translateX(100%)' }
+    ], { duration: 420, easing: 'ease-in', fill: 'forwards' });
+    motion.onfinish = function () {
+      hide();
       motion.cancel();
-      motion = cat.animate([{ transform: current }, { transform: 'translateX(100%)' }],
-                           { duration: 420, easing: 'ease-in', fill: 'forwards' });
-      motion.onfinish = function () {
-        cat.style.visibility = 'hidden';
-        motion.cancel();
-        frame.classList.toggle('left');
-        timer = setTimeout(peek, 6000 + Math.random() * 4000);
-      };
-    }
+    };
+  }
 
-    cat.addEventListener('pointerenter', function (event) {
-      if (event.pointerType === 'mouse') retreat();
-    });
-    cat.addEventListener('click', retreat);
-
-    // Start only when this edge is in view, including the mobile ending.
-    var observer = new IntersectionObserver(function (entries) {
-      clearTimeout(timer);
-      if (entries[entries.length - 1].isIntersecting) {
-        timer = setTimeout(peek, 1600);
-      } else {
-        if (motion) motion.cancel();
-        visible = false;
-        cat.style.visibility = 'hidden';
-      }
-    });
-    var image = cat.querySelector('img');
-    if (image.complete && image.naturalWidth) observer.observe(frame);
-    else image.addEventListener('load', function () { observer.observe(frame); }, { once: true });
+  cat.addEventListener('pointerenter', function (event) {
+    if (event.pointerType === 'mouse') retreat();
   });
+  cat.addEventListener('click', retreat);
 }());
 </script>
 
