@@ -217,7 +217,7 @@ body {
   .jordan.away { left: 0; right: auto; transform: scaleX(-1); }
 }
 @media not all and (min-width: 800px) {
-  /* Reserve only the right edge. A tap moves the next peek higher or lower. */
+  /* Keep the right margin stable when Jordan is dismissed. */
   .essay-page { --peek-width: clamp(36px, 10.5vw, 46px); }
   .essay-page .container { padding-right: calc(var(--peek-width) + 6px); }
   .jordan { width: var(--peek-width); }
@@ -352,8 +352,10 @@ body {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   var retreating = false;
 
-  function hide() {
+  function hide(dismiss) {
     cat.hidden = true;
+    if (dismiss) return;
+
     frame.classList.add('returning');
     frame.classList.toggle('away');
     setTimeout(function () {
@@ -362,25 +364,26 @@ body {
     }, 6000 + Math.random() * 4000);
   }
 
-  function retreat() {
+  function retreat(dismiss) {
     if (retreating) return;
     retreating = true;
-    if (reduced.matches || !cat.animate) return hide();
+    if (reduced.matches || !cat.animate) return hide(dismiss);
 
     var motion = cat.animate([
       { transform: getComputedStyle(cat).transform },
       { transform: 'translateX(100%)' }
     ], { duration: 420, easing: 'ease-in', fill: 'forwards' });
     motion.onfinish = function () {
-      hide();
+      hide(dismiss);
       motion.cancel();
     };
   }
 
   cat.addEventListener('pointerenter', function (event) {
-    if (event.pointerType === 'mouse') retreat();
+    if (event.pointerType === 'mouse') retreat(false);
   });
-  cat.addEventListener('click', retreat);
+  // A tap dismisses Jordan until the page is reloaded.
+  cat.addEventListener('click', function () { retreat(true); });
 }());
 </script>
 
