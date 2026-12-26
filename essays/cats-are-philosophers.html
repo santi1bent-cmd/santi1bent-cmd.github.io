@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A reflection on cats, human self-consciousness, and the wisdom of simply existing." />
+  <title>Cats Are Philosophers · A Curious Loop</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap">
+  <script>
+    /* Restore a saved theme before first paint so there is no flash. */
+    try {
+      var saved = localStorage.getItem('acl-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+  <style>
+/* Same single-measure, dark-first page as "The Risk We Won't Look At",
+   with a light "paper" counterpart and an explicit toggle. */
+
+:root {
+  --bg:           #0a0a0f;
+  --bg-raised:    #14131c;
+  --text:         #d6d3cc;
+  --text-muted:   #8a8799;
+  --text-dim:     #5a5868;
+  --accent:       #7c9cbf;
+  --accent-dim:   #3d566e;
+  --border:       #1e1d26;
+  --border-light: #28273a;
+  --shadow:       0 18px 48px rgba(0, 0, 0, 0.62);
+
+  --font-display: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+  --font-body:    'EB Garamond', Georgia, serif;
+  --font-ui:      'Inter', system-ui, -apple-system, sans-serif;
+
+  --measure: 680px;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg:           #faf8f4;
+    --bg-raised:    #ffffff;
+    --text:         #22212a;
+    --text-muted:   #57545f;
+    --text-dim:     #857f8d;
+    --accent:       #3a6b94;
+    --accent-dim:   #9fb8cd;
+    --border:       #e4e0d8;
+    --border-light: #d6d1c7;
+    --shadow:       0 18px 44px rgba(32, 28, 44, 0.16);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg:           #faf8f4;
+  --bg-raised:    #ffffff;
+  --text:         #22212a;
+  --text-muted:   #57545f;
+  --text-dim:     #857f8d;
+  --accent:       #3a6b94;
+  --accent-dim:   #9fb8cd;
+  --border:       #e4e0d8;
+  --border-light: #d6d1c7;
+  --shadow:       0 18px 44px rgba(32, 28, 44, 0.16);
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition: none; }
+}
+
+.wrap { max-width: var(--measure); margin: 0 auto; }
+
+.essay-page { padding-top: 2.5rem; }
+
+/* ── Top bar: back link + theme toggle ────────────────── */
+
+.topbar {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding-block: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.back-link {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+.back-link:hover { color: var(--accent); }
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-btn {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--border-light);
+  border-radius: 2px;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.theme-btn:hover { color: var(--text-muted); border-color: var(--text-dim); }
+.theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-btn svg { width: 15px; height: 15px; display: block; }
+.theme-btn .i-sun  { display: none; }
+.theme-btn .i-moon { display: block; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-btn .i-sun  { display: block; }
+  :root:not([data-theme="dark"]) .theme-btn .i-moon { display: none; }
+}
+:root[data-theme="light"] .theme-btn .i-sun  { display: block; }
+:root[data-theme="light"] .theme-btn .i-moon { display: none; }
+
+/* ── Header ───────────────────────────────────────────── */
+
+.essay-header { padding-block: 0 3rem; }
+
+.essay-header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7vw, 3.1rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+
+.essay-header-meta {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.essay-body blockquote { font-style: normal; }
+.essay-body blockquote p { margin: 0; color: var(--text-muted); }
+
+/* Clip the original photograph at the page edge. On narrow screens the
+   two peeks sit in the existing space before and after the essay. */
+.jordan {
+  position: absolute;
+  right: 0;
+  margin-top: -2.75rem;
+  width: 3.4rem;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.jordan.closing { margin-top: -6.5rem; }
+.jordan.left { left: 0; right: auto; transform: scaleX(-1); }
+
+.peek {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: auto;
+  user-select: none;
+}
+.peek img {
+  position: absolute;
+  width: 184%;
+  max-width: none;
+  height: auto;
+  top: 50%;
+  left: 68%;
+  transform-origin: 40% 23%;
+  transform: translate(-40%, -23%) rotate(-62deg);
+}
+
+@media (min-width: 800px) {
+  .jordan {
+    position: fixed;
+    top: 32%;
+    margin: 0;
+    width: min(108px, (100% - var(--measure)) / 2, 18vh);
+  }
+  .jordan.left { top: 58%; }
+  .jordan.closing { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .jordan { display: none; }
+  .fade-in { animation: none; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="page essay-page">
+    <div class="container">
+
+      <div class="topbar">
+        <a href="../index.html" class="back-link">&larr; A Curious Loop</a>
+        <div class="topbar-right">
+          <button class="theme-btn" id="theme-btn" type="button" aria-live="polite">
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+            <span id="theme-label">Light</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="wrap">
+
+        <header class="essay-header fade-in">
+          <h1>Cats Are Philosophers</h1>
+          <p class="essay-header-meta">Santi Bent &ensp;&middot;&ensp; December 2026 &ensp;&middot;&ensp; Essay</p>
+        </header>
+
+        <div class="jordan" aria-hidden="true">
+          <div class="peek">
+            <img src="../images/essays/cats-are-philosophers/jordan.png" alt="" width="1086" height="1448" draggable="false" />
+          </div>
+        </div>
+
+        <article class="essay-body fade-in fade-in-delay-1">
+
+          <blockquote>
+            <p><em>“Cats do not need to examine their lives, because they do not doubt that life is worth living. Human self-consciousness has produced the perpetual unrest that philosophy has vainly tried to cure.”</em><br>
+            —John Gray</p>
+          </blockquote>
+
+          <p>I remember sitting in my college apartment, my cat Jordan perched by the window like cats always do. I was an emotional wreck at the time. I looked at him desperately, as if he could give me some kind of advice for getting out of the situation I was in. He just looked back at me, calmly fixated, with nothing to say. The contrast between his quiet composure and my restless mind revealed something so obvious that I had managed to overlook it entirely. It was as if he were saying, “<em>What are you so confused about? Look how little is required to exist fully</em>.”</p>
+
+          <p>He didn’t demand anything of the moment or fill the air with needless chatter. He simply occupied his space, without apology. There was nothing extraordinary about what he was doing. He was a cat sitting by a window. Yet watching him, I realized I had spent so much time trying to reason my way out of my own distress that it hadn’t occurred to me that I could just sit there without having to resolve any of it in the first place. In an instant, my hopeless confusion turned into a quiet and dignified acceptance. The circumstances of my life had not changed, but my relationship to them had.</p>
+
+          <p>There is something amusing about the fact that we spend so much of our lives trying to cultivate a state of mind that a cat seems to arrive at quite naturally. We meditate, read self-help books, and develop elaborate practices to help us become more present. The cat has no need to congratulate itself for having achieved what we call mindfulness. Of course, cats experience fear, discomfort, and anticipation too. I am not suggesting that their lives are free of suffering, or that they possess some superior wisdom. Only that they don’t seem to feel the need to constantly justify their existence.</p>
+
+          <p>One of the peculiar consequences of human self-consciousness is that we can suffer from things that are entirely absent from our immediate experience. We can sit in the comfort of our own homes and be tormented by a memory of the past or the anticipation of a future that may never come. The same ability that allows us to imagine possibilities beyond the present moment can also make us remarkably incapable of enjoying it. There is something quietly reassuring about watching a cat find such effortless contentment in the very moment our own minds have made unnecessarily complicated.</p>
+
+          <p>Joseph Goldstein, the meditation teacher, recounts trying to meditate while living in a small hut in India. A cat wandered in and settled on his lap. He repeatedly tossed it outside, only for it to return seconds later. He was, after all, trying to meditate and become enlightened. After about half an hour of this annoying struggle, he surrendered and allowed the cat to sit on him. Shortly afterward, it got up and left on its own. As he puts it, “So, you see, our teachers come in many forms.”</p>
+
+          <p>What I love about this story is that the thing Goldstein initially regarded as an obstacle to his meditation was actually the very occasion to practice it. His incessant desire to achieve a particular state of mind had made him resistant to the experience that was already directly available to him. The cat here unintentionally exposed the contradiction. I think something similar happened to me with Jordan. I was so preoccupied with needing to find an answer that I had forgotten I could just allow myself a moment of peace before I had one.</p>
+
+          <p>There is also a peculiar relief in being in the company of another living creature without feeling obligated to sustain a conversation, justify your mood, or explain what’s been troubling you. A cat cannot understand the particulars of your predicament, but its presence can be enough to make it a little less lonely. Without speaking a single word, Jordan taught me that not everything has to be understood for us to be at peace with it.</p>
+
+          <p>None of this is an argument against examining our lives. Our capacity to do so is one of the things I cherish most about being human. But it’s worth recognizing when that examination ceases to be useful, when the desire to understand our experience begins to interfere with our ability to simply live it. Maybe that’s why I love cats so much. They don’t rush. They don’t need to explain themselves. They just sit beside you, quietly reminding you that you can do the same.</p>
+
+        </article>
+
+        <div class="jordan closing left" aria-hidden="true">
+          <div class="peek">
+            <img src="../images/essays/cats-are-philosophers/jordan.png" alt="" width="1086" height="1448" draggable="false" />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <span class="footer-text">
+      <a href="../notes.html" style="color: var(--text-dim);">&larr; Writing</a>
+    </span>
+    <span class="footer-loop">&infin;</span>
+  </footer>
+
+<script>
+/* Theme toggle */
+(function () {
+  'use strict';
+  var root  = document.documentElement;
+  var btn   = document.getElementById('theme-btn');
+  var label = document.getElementById('theme-label');
+  var KEY   = 'acl-theme';
+
+  function systemIsDark() {
+    return !window.matchMedia ||
+           window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function activeIsDark() {
+    var set = root.getAttribute('data-theme');
+    if (set === 'dark')  return true;
+    if (set === 'light') return false;
+    return systemIsDark();
+  }
+  function sync() {
+    var dark = activeIsDark();
+    label.textContent = dark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+
+  sync();
+
+  btn.addEventListener('click', function () {
+    var next = activeIsDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    sync();
+  });
+
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function () { if (!root.getAttribute('data-theme')) sync(); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+}());
+
+/* Jordan waits just outside the frame, then looks a little farther. */
+(function () {
+  if (!window.IntersectionObserver || !Element.prototype.animate) return;
+
+  document.querySelectorAll('.jordan').forEach(function (frame) {
+    var cat = frame.querySelector('.peek');
+    var motion;
+    var timer;
+    var visible = false;
+
+    function peek() {
+      visible = true;
+      cat.style.visibility = 'visible';
+      motion = cat.animate([
+        { transform: 'translateX(100%)', easing: 'ease-in-out' },
+        { transform: 'translateX(46%)', offset: 0.39, easing: 'ease-in-out' },
+        { transform: 'translateX(51%)', offset: 0.54, easing: 'ease-in-out' },
+        { transform: 'translateX(0)' }
+      ], 3600);
+    }
+
+    function retreat() {
+      if (!visible) return;
+      visible = false;
+      var current = getComputedStyle(cat).transform;
+      motion.cancel();
+      motion = cat.animate([{ transform: current }, { transform: 'translateX(100%)' }],
+                           { duration: 420, easing: 'ease-in', fill: 'forwards' });
+      motion.onfinish = function () {
+        cat.style.visibility = 'hidden';
+        motion.cancel();
+        frame.classList.toggle('left');
+        timer = setTimeout(peek, 6000 + Math.random() * 4000);
+      };
+    }
+
+    cat.addEventListener('pointerenter', function (event) {
+      if (event.pointerType === 'mouse') retreat();
+    });
+    cat.addEventListener('click', retreat);
+
+    // Start only when this edge is in view, including the mobile ending.
+    var observer = new IntersectionObserver(function (entries) {
+      clearTimeout(timer);
+      if (entries[entries.length - 1].isIntersecting) {
+        timer = setTimeout(peek, 1600);
+      } else {
+        if (motion) motion.cancel();
+        visible = false;
+        cat.style.visibility = 'hidden';
+      }
+    });
+    var image = cat.querySelector('img');
+    if (image.complete && image.naturalWidth) observer.observe(frame);
+    else image.addEventListener('load', function () { observer.observe(frame); }, { once: true });
+  });
+}());
+</script>
+
+</body>
+</html>
